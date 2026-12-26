@@ -284,6 +284,17 @@
   /* ===== شاشة البداية ===== */
   body.splock{padding:0}
   body.splock .wrap{display:none}
+  .cover{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(10px,2.2vh,24px);padding:clamp(10px,2.2vh,26px) clamp(12px,3vw,30px);
+    background:radial-gradient(120% 80% at 82% -12%,rgba(255,255,255,.15),rgba(255,255,255,0) 58%),
+               linear-gradient(160deg,#0a3446 0%,#12596d 55%,#1f7a8c 100%)}
+  .cover img{display:block;max-width:100%;max-height:calc(100dvh - clamp(120px,16vh,160px));
+    width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.38)}
+  .cover .cvstart{font-family:inherit;cursor:pointer;border:0;border-radius:14px;
+    padding:clamp(11px,1.9vh,18px) clamp(40px,7vw,76px);font-size:clamp(16px,2.5vh,24px);font-weight:800;
+    color:#0b3c5d;background:linear-gradient(180deg,#ffd97a,#f2b233);box-shadow:0 10px 24px rgba(0,0,0,.24)}
+  body.coverlock .splash{display:none}
+  body:not(.coverlock) .cover{display:none}
   .splash{height:100dvh;min-height:100vh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;
     justify-content:space-between;align-items:center;text-align:center;color:#fff;
     padding:clamp(14px,3.4vh,34px) clamp(14px,4vw,44px);
@@ -296,8 +307,8 @@
     gap:clamp(6px,1.4vh,18px);width:100%;max-width:min(94vw,900px)}
   .sptitle{font-size:clamp(30px,6.4vh,74px);line-height:1.14;font-weight:900;margin:0}
   .spsub{font-size:clamp(13px,2.1vh,22px);line-height:1.75;color:rgba(255,255,255,.86);font-weight:600;margin:0}
-  .spstats{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(7px,1.8vw,26px);width:100%;margin-top:clamp(4px,1vh,14px)}
-  .spst{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;
+  .spstats{display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:clamp(7px,1.8vw,26px);width:100%;margin-top:clamp(4px,1vh,14px)}
+  .spst{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;
     padding:clamp(8px,1.4vh,16px) clamp(7px,1.6vw,22px);
     background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:clamp(12px,1.6vh,18px)}
   .spst b{font-size:clamp(16px,3.1vh,34px);font-weight:900;line-height:1.2;white-space:nowrap}
@@ -350,6 +361,10 @@
 </head>
 <body>
 
+<div class="cover" id="cover">
+  <img src="media/cover-1100.jpg" srcset="media/cover-1100.jpg 1100w, media/cover.jpg 2000w" sizes="(max-width:760px) 92vw, 46vw" width="1100" height="1556" alt="غلاف مبادرة نافذة العلوم بلغة الإشارة">
+  <button class="cvstart" id="coverStart" type="button">ابدأ</button>
+</div>
 <div class="splash" id="splash">
   <div class="sptop">
     <div class="spbrand"><i></i><span>مبادرة نافذة العلوم بلغة الإشارة</span></div>
@@ -360,7 +375,7 @@
     <div class="spstats">
       <div class="spst"><b>٦٥</b><span>مقطعًا تعليميًا</span></div>
       <div class="spst"><b>٣٩٠</b><span>سؤالًا تفاعليًا</span></div>
-      <div class="spst"><b>بدون إنترنت</b><span>نسخة للفصل</span></div>
+      <div class="spst"><b>بدون إنترنت</b></div>
     </div>
   </div>
   <div class="spbottom">
@@ -996,6 +1011,13 @@ player.addEventListener("ended",function(){
   var sp = document.getElementById("splash");
   if(!sp) return;
   document.body.classList.add("splock");
+  var cv = document.getElementById("cover");
+  if(cv) document.body.classList.add("coverlock");
+  var cb = document.getElementById("coverStart");
+  if(cb) cb.addEventListener("click", function(){
+    document.body.classList.remove("coverlock");
+    window.scrollTo(0,0);
+  });
   var b = document.getElementById("spStart");
   if(b) b.addEventListener("click", function(){
     if(sp && sp.parentNode) sp.parentNode.removeChild(sp);
