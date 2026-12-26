@@ -171,7 +171,7 @@
   .result .txt{font-size:clamp(14px,2.1vw,18px);color:var(--muted);margin-bottom:13px;line-height:1.6;font-weight:700}
   .again{font-family:inherit;font-size:clamp(15px,2.1vw,18px);font-weight:800;color:#fff;background:var(--teal);
     border:0;border-radius:13px;padding:12px 28px;cursor:pointer}
-  .cheer{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:95;
+  .cheer{position:fixed;top:23vh;left:50%;transform:translate(-50%,-50%);z-index:95;max-width:86vw;text-align:center;
     font-size:clamp(24px,4.2vw,42px);font-weight:900;color:#1d7a4d;background:#fff;border:4px solid #2e9e63;
     border-radius:999px;padding:8px 32px;box-shadow:0 14px 34px rgba(46,158,99,.3);pointer-events:none;opacity:0}
   .cheer.go{animation:cheerUp 1.5s ease forwards}
@@ -311,6 +311,18 @@
   .spqr{display:flex;justify-content:center}
   .spqr img{display:block;width:clamp(78px,12.5vh,132px);height:clamp(78px,12.5vh,132px);
     padding:6px;background:#fff;border-radius:12px}
+  @media (min-width:760px){
+    .spmain{justify-content:center;gap:clamp(14px,3.2vh,42px)}
+    .spbrand{font-size:clamp(13px,2.1vh,20px)}
+    .sptitle{font-size:clamp(52px,9vh,112px)}
+    .spsub{font-size:clamp(15px,2.5vh,28px)}
+    .spstats{margin-top:0;gap:clamp(12px,2vh,30px)}
+    .spst{padding:clamp(10px,1.9vh,24px) clamp(14px,2.4vw,34px)}
+    .spst b{font-size:clamp(20px,4vh,46px)}
+    .spst span{font-size:clamp(11px,1.9vh,18px)}
+    .spbtn{font-size:clamp(16px,2.8vh,26px);padding:clamp(12px,2.2vh,22px) clamp(40px,7vh,84px)}
+    .spqr img{width:clamp(96px,17vh,180px);height:clamp(96px,17vh,180px)}
+  }
   .offlinebar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
   .offbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#fff;border:1px solid var(--line);
     color:var(--deep);border-radius:14px;padding:11px 20px;font-weight:800;font-size:clamp(12.5px,1.7vw,14.5px);
@@ -455,7 +467,7 @@
       <div class="nav">
         <button class="nb" id="prev">‹ السابق</button>
         <button class="nb primary" id="back">القائمة</button>
-        <button class="nb" id="next">التالي ›</button>
+        <button class="nb" id="next">المقطع التالي ›</button>
       </div>
     </div>
     <div class="quiz" id="quiz"></div>
