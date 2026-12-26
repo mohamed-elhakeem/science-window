@@ -107,10 +107,10 @@
 
   /* footer credits */
   .credits{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:18px;
-    padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+    padding:16px 18px;display:grid;grid-template-columns:1fr;gap:0;max-width:640px;margin-inline:auto;
     box-shadow:0 6px 16px rgba(11,60,93,.07)}
   .credits .col{text-align:center;padding:6px 4px}
-  .credits .col + .col{border-right:1px solid #e6f1f8}
+  .credits .col + .col{border-top:1px solid #e6f1f8;margin-top:6px;padding-top:10px}
   .credits span{display:block;font-size:clamp(10.5px,1.4vw,12.5px);color:var(--muted);font-weight:800;margin-bottom:4px}
   .credits b{display:block;font-size:clamp(12.5px,1.8vw,16px);font-weight:800;line-height:1.4}
 
@@ -187,8 +187,6 @@
     .idtxt span{font-size:10px}
     .bar{position:static}
     .searchbox{max-width:none}
-    .credits{grid-template-columns:1fr;gap:0}
-    .credits .col + .col{border-right:0;border-top:1px solid #e6f1f8;margin-top:6px;padding-top:10px}
     .heromark{top:12px;left:6px;transform:none;width:74px;opacity:.16}
     .stat{padding:7px 4px}
     .stat b{font-size:17px}
@@ -346,7 +344,7 @@
   .thanks p{margin:0}
   @media (max-width:520px){.thanks{font-size:14px;line-height:1.9;margin:26px auto 8px}}
   .founder{display:flex;justify-content:center;align-items:center;margin:2px auto 16px}
-  .founder img{display:block;width:clamp(124px,15vw,188px);height:auto}
+  .founder img{display:block;width:clamp(150px,16vw,205px);height:auto}
   @media (max-width:560px){.founder{margin:0 auto 14px}}
 
 </style>
@@ -471,7 +469,7 @@
 
   <div class="thanks"><p>وفي الختام، نتقدم بالشكر إلى إدارة مدرسة عقبة بن نافع وقسم التربية الخاصة على دعمهما للمبادرة، والشكر موصول للزملاء ولكل من ساهم في إنجاحها، سائلين المولى عز وجل أن ينفع بهذا العمل وأن يجعله في ميزان حسنات الجميع.</p></div>
   <div class="founder">
-    <img src="media/founder.png" width="697" height="550" alt="أ. محمد فتحي الحكيم">
+    <img src="media/founder.png" width="900" height="710" alt="أ. محمد فتحي الحكيم">
   </div>
   <footer class="credits">
     <div class="col"><span>تصميم وتنفيذ</span><b>أ. محمد فتحي الحكيم</b></div>
